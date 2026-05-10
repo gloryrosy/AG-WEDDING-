@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Arun & Glory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        .countdown-section{
+    padding: 50px 0;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+#countdown-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+}
+
+#hourglass{
+    font-size:42px;
+    animation: flipHourglass 2s infinite;
+}
+
+#countdown{
+    font-size:1.3rem;
+    color:#B8860B;
+    font-weight:bold;
+    font-family:'Cinzel';
+}
+        :root {
+            --gold: #B8860B;
+            --soft-white: #ffffff;
+            --text-dark: #333333;
+            /* Using a subtle floral pattern for the background texture */
+            --floral-pattern: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+.details-section{
+    max-width:1000px;
+    margin:70px auto;
+    padding:70px 40px;
+    background: transparent;
+    border:2px solid #d4af37;
+    border-radius:20px;
+    position:relative;
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.05);
+}
+
+/* Inner golden border */
+.details-section::before{
+    content:'';
+    position:absolute;
+    top:15px;
+    left:15px;
+    right:15px;
+    bottom:15px;
+    border:1.5px solid rgba(184,134,11,0.55);
+    border-radius:14px;
+    pointer-events:none;
+}                    
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-white);
+            background-image: var(--floral-pattern);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+        /* Top Left Leaf */
+.tl { 
+    top: 0; 
+    left: 0; 
+    background-image: url('https://img.icons8.com/color/480/leaf.png'); 
+    transform: rotate(0deg); 
+}
+
+/* Top Right Leaf */
+.tr { 
+    top: 0; 
+    right: 0; 
+    background-image: url('https://img.icons8.com/color/480/leaf.png'); 
+    transform: rotate(90deg); 
+}
+
+/* Bottom Left Leaf */
+.bl { 
+    bottom: 0; 
+    left: 0; 
+    background-image: url('https://img.icons8.com/color/480/leaf.png'); 
+    transform: rotate(-90deg); 
+}
+
+/* Bottom Right Leaf */
+.br { 
+    bottom: 0; 
+    right: 0; 
+    background-image: url('https://img.icons8.com/color/480/leaf.png'); 
+    transform: rotate(180deg); 
+}
+
+        /* --- Elegant Floral Borders --- */
+        .floral-border {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        /* Top Left Floral */
+        .tl { top: 0; left: 0; background-image: url('https://img.icons8.com/color/480/flowers.png'); transform: rotate(0deg); }
+        /* Top Right Floral */
+        .tr { top: 0; right: 0; background-image: url('https://img.icons8.com/color/480/flowers.png'); transform: rotate(90deg); }
+        /* Bottom Left Floral */
+        .bl { bottom: 0; left: 0; background-image: url('https://img.icons8.com/color/480/flowers.png'); transform: rotate(-90deg); }
+        /* Bottom Right Floral */
+        .br { bottom: 0; right: 0; background-image: url('https://img.icons8.com/color/480/flowers.png'); transform: rotate(180deg); }
+@keyframes flipHourglass {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+    100% { transform: rotate(360deg); }
+}
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .couple-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 6px double var(--gold);
+            object-fit: cover;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 2s ease-in;
+        }
+
+        .hero h1 {        
+   font-family:'Great Vibes', cursive, uppercase;
+            font-size: 4rem;
+            color: var(--gold);
+            margin: 10px 0;
+            
+        }
+
+        /* --- Scratch Cards --- */
+        .scratch-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .scratch-card {
+            position: relative;
+            width: 260px;
+            height: 150px;
+            background: #fff;
+            border: 2px solid var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .scratch-content h3 { color: var(--gold); font-family: 'Cinzel'; margin-bottom: 5px; }
+
+        canvas {
+            position: absolute;
+            top: 0; left: 0;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        /* --- Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 40px 10%;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
+        .polaroid img { width: 100%; height: 250px; object-fit: cover; }
+        .polaroid p { font-family: 'Great Vibes'; font-size: 1.5rem; margin-top: 15px; color: var(--gold); }
+
+        /* --- Map Styling --- */
+        .map-wrapper {
+            margin: 30px 0;
+            border: 3px solid #f9f4e8;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .details-section { max-width: 1000px; margin: auto; padding: 60px 20px; text-align: center; position: relative; z-index: 2; }
+        h2 { font-family: 'Cinzel', serif; color: var(--gold); margin-top: 60px; font-size: 2rem; }
+        hr { border: 0; border-top: 1px solid var(--gold); width: 50px; margin: 20px auto; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        #invite-cover{
+    position:fixed;
+    inset:0;
+    background: transparents;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    perspective:2000px;
+}
+
+.cover-card{
+    width:85%;
+    max-width:500px;
+    height:75vh;
+    background:
+        linear-gradient(
+            rgba(255,255,255,.08),
+            rgba(0,0,0,.03)
+        ),
+        url('https://www.transparenttextures.com/patterns/handmade-paper.png');
+    background-color:#f7efe0;
+    border:2px solid #d8c9a8;
+    box-shadow:
+        0 25px 40px rgba(0,0,0,.15),
+        inset 0 0 20px rgba(255,255,255,.4);
+    border-radius:8px;
+    position:relative;
+    transform-origin:left;
+    transition:transform 1.5s ease;
+}
+
+/* Luxury invitation styling often uses textured cotton/linen paper aesthetics and emboss-like shadowing for depth */ :contentReference[oaicite:0]{index=0} :contentReference[oaicite:1]{index=1}
+
+.cover-inner{
+    position:absolute;
+    inset:25px;
+    border:1px solid rgba(184,134,11,.4);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.cover-inner font-family:'Great Vibes', cursive;cursive;
+    font-size:4rem;
+    color:#B8860B;
+    text-shadow:
+        1px 1px 0 #fff,
+        2px 2px 4px rgba(0,0,0,.15);
+}
+
+.cover-inner p{
+    font-family:'Cinzel';
+    letter-spacing:4px;
+    margin:15px 0;
+}
+
+.seal{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:radial-gradient(circle,#b8860b,#8b6508);
+    margin:25px 0;
+    box-shadow: inset 0 0 10px rgba(255,255,255,.3);
+}
+
+.cover-inner span{
+    margin-top:20px;
+    font-size:.9rem;
+    letter-spacing:2px;
+}
+
+.opening{
+    transform:rotateY(-110deg);
+}
+.nature-overlay{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:50;
+}
+
+/* Falling animation pattern using pure CSS transforms and keyframes is a lightweight approach for decorative overlays */ :contentReference[oaicite:0]{index=0} :contentReference[oaicite:1]{index=1}
+
+.leaf,.flower,.snow{
+    position:absolute;
+    top:-10%;
+    animation: fall linear infinite;
+}
+
+/* Leaves */
+.leaf{
+    font-size:24px;
+    opacity:0.35;
+}
+
+.leaf:nth-child(1){
+    left:15%;
+    animation-duration:14s;
+}
+
+.leaf:nth-child(2){
+    left:75%;
+    animation-duration:16s;
+}
+
+/* Flowers */
+.flower{
+    font-size:20px;
+    opacity:0.4;
+}
+
+.flower:nth-child(3){
+    left:40%;
+    animation-duration:18s;
+}
+
+.flower:nth-child(4){
+    left:85%;
+    animation-duration:20s;
+}
+
+/* Snow */
+.snow{
+    font-size:14px;
+    opacity:0.5;
+}
+
+.snow:nth-child(5){
+    left:25%;
+    animation-duration:12s;
+}
+
+.snow:nth-child(6){
+    left:60%;
+    animation-duration:15s;
+}
+
+.snow:nth-child(7){
+    left:90%;
+    animation-duration:13s;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(0) rotate(0deg);
+    }
+    50%{
+        transform:translateY(50vh) translateX(20px) rotate(180deg);
+    }
+    100%{
+        transform:translateY(110vh) translateX(-20px) rotate(360deg);
+    }
+}
+.polaroid video {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+    </style>
+</head>
+<body>
+    <div id="invite-cover" onclick="openInvite()">
+    <div class="cover-card">
+        <div class="cover-inner">
+            <h1>Arun & Glory</h1>
+            <p>Wedding Invitation</p>
+            <div class="seal"></div>
+            <span>Tap to Open</span>
+        </div>
+    </div>
+</div>
+<audio id="bgMusic" loop>
+    <source src="dude-bgm.mp3" type="audio/mpeg">
+</audio>
+    <div class="floral-border tl"></div>
+    <div class="floral-border tr"></div>
+    <div class="floral-border bl"></div>
+    <div class="floral-border br"></div>
+<div class="nature-overlay">
+    <span class="leaf">🍃</span>
+    <span class="leaf">✨</span>
+
+    <span class="flower">🌼</span>
+    <span class="flower">🌸</span>
+    <span class="leaf">🍃</span>
+    <span class="leaf">✨</span>
+
+    <span class="snow">❄</span>
+    <span class="snow">❄</span>
+    <span class="snow">❄</span>
+</div>
+    <section class="hero">
+        <img src="image.jpg" alt="Arun & Glory" class="couple-img">
+        <p style="letter-spacing: 4px; text-transform: uppercase; font-size: 0.9rem;">The Wedding Invitation of</p>
+        <h1><i>Arun & Glory</i></h1>
+        <div style="margin-top: 20px; font-style: italic;">We invite you to share in our joy</div>
+    </section>
+<section class="countdown-section">
+    <div id="countdown-container">
+        <div id="hourglass">⏳</div>
+        <div id="countdown"></div>
+    </div>
+</section>
+    <section class="details-section">
+        <h2>With the Blessings of our Family</h2>
+        <hr>
+        <div style="font-size: 1.1rem; line-height: 2;">
+            <p><strong>Groom's Family:</strong><br> Shanmugasudharam K & Deepa S
+            Sangeetha S(Sister)</p>
+            <p><strong>Bride's Family:</strong><br> V S Raja & R Kumari<br>
+            Rosemary R(Sister)</p>
+        </div>
+<div style="margin-top: 20px; font-style: italic;">
+    We invite you to share in our joy
+</div>
+
+
+   
+        <h2>Scratch to Reveal Dates</h2>
+        <div class="scratch-container">
+            <div class="scratch-card">
+                <div class="scratch-content">
+                    <h3>Reception</h3>
+                    <p>06/06/2026</p>
+                    <p>6:00 PM Onwards</p>
+                </div>
+                <canvas id="canvas1" width="260" height="150"></canvas>
+            </div>
+            <div class="scratch-card">
+                <div class="scratch-content">
+                    <h3>Marriage</h3>
+                    <p>07/06/2026</p>
+                    <p>7:30 AM - 8:15 AM</p>
+                </div>
+                <canvas id="canvas2" width="260" height="150"></canvas>
+            </div>
+        </div>
+
+        <h2>Locations</h2>
+        
+        <div class="map-wrapper">
+            <h3>Reception: Hotel Chandra Inn</h3>
+            <p>Near Kasi Talkies, Chennai-600083.</p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.883713803859!2d80.2078602!3d13.0424563!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526727c787739d%3A0xb827e43c0a2f25a1!2sChandras%20Inn%20Restaurant!5e0!3m2!1sen!2sin!4v1715260000000!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+         <div class="map-wrapper">
+    <h3>Marriage: Sri Valli Hall</h3>
+    <p>Vadapalani, Chennai</p>
+    <iframe
+        src="https://www.google.com/maps?q=45/40,Mettu%20St,Thirunagar,Vadapalani,Chennai&output=embed"
+        width="100%"
+        height="350"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+    </iframe>
+</div>
+
+        <h2>Our Gallery</h2>
+      <div class="gallery-grid">
+
+    <div class="polaroid" style="transform: rotate(-3deg);">
+        <video autoplay muted loop playsinline poster="thumb1.jpg">
+            <source src="video1.mp4" type="video/mp4">
+        </video>
+        <p>Moments</p>
+    </div>
+
+    <div class="polaroid" style="transform: rotate(2deg);">
+        <video autoplay muted loop playsinline poster="thumb2.jpg">
+            <source src="video2.mp4" type="video/mp4">
+        </video>
+        <p>Together</p>
+    </div>
+
+    <div class="polaroid" style="transform: rotate(-1deg);">
+        <video autoplay muted loop playsinline poster="thumb3.jpg">
+            <source src="video3.mp4" type="video/mp4">
+        </video>
+        <p>Forever</p>
+    </div>
+
+</div>
+    </section>
+
+    <script>
+        function openInvite(){
+    const card = document.querySelector('.cover-card');
+    const cover = document.getElementById('invite-cover');
+    const music = document.getElementById('bgMusic');
+
+    music.play();
+
+    card.classList.add('opening');
+
+    setTimeout(()=>{
+        cover.remove();
+    },1500);
+}
+        function updateCountdown() {
+    const weddingDate = new Date("June 7, 2026 07:30:00").getTime();
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("countdown").innerHTML =
+        days + " Days • " + hours + " Hours • " + minutes + " Minutes";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+        function initScratch(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            let isDrawing = false;
+
+            // Stylish Gold Foil Layer
+            ctx.fillStyle = '#D4AF37';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 18px Cinzel';
+            ctx.textAlign = 'center';
+            ctx.fillText('SCRATCH TO REVEAL', canvas.width/2, canvas.height/2 + 5);
+
+            function scratch(e) {
+                if (!isDrawing) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+                const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 30, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            canvas.addEventListener('mousedown', () => isDrawing = true);
+            canvas.addEventListener('touchstart', () => isDrawing = true);
+            window.addEventListener('mouseup', () => isDrawing = false);
+            window.addEventListener('touchend', () => isDrawing = false);
+            canvas.addEventListener('mousemove', scratch);
+            canvas.addEventListener('touchmove', scratch);
+        }
+
+        initScratch('canvas1');
+        initScratch('canvas2');
+    </script>
+</body>
+</html>
